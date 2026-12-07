@@ -16,10 +16,9 @@ platform {
 		required("minecraft") {
 			forgeLikeVersionRange = minecraftForgeRange()
 		}
-		// Optional `deps.neoforge_range_lower` raises the floor on targets that need a NeoForge
-		// feature younger than the oldest loader their Minecraft range admits. Unset means any.
 		required("neoforge") {
-			forgeLikeVersionRange.set("[${propOr("deps.neoforge_range_lower", "1")},)")
+			// `[1,)` by default (divergence 14).
+			forgeLikeVersionRange = propOr("deps.neoforge_range", "[1,)")
 		}
 		optional("yet_another_config_lib_v3") {
 			slug("yacl")

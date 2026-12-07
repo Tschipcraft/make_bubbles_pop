@@ -26,7 +26,7 @@ public class NeoForgeEntrypoint {
 			// Fall back to the native NeoForge config screen when YACL is not installed.
 			//
 			// ConfigurationScreen only exists from NeoForge 21.0.110-beta; declared as
-			// `deps.neoforge_range_lower` in stonecutter.properties.toml.
+			// `deps.neoforge_range` in stonecutter.properties.toml.
 			modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 		}
 

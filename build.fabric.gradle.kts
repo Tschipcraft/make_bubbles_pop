@@ -22,7 +22,8 @@ platform {
 			fabricLikeVersionRange = minecraftFabricRange()
 		}
 		required("fabricloader") {
-			fabricLikeVersionRange = ">=${prop("deps.fabric-loader")}"
+			// The compiled-against loader by default. Can be overridden to the full predicate instead (`>=0.14.17`, or `*`)
+			fabricLikeVersionRange = propOr("deps.fabric_loader_range", ">=${prop("deps.fabric-loader")}")
 		}
 		optional("fabric-api") {
 			slug("fabric-api")
