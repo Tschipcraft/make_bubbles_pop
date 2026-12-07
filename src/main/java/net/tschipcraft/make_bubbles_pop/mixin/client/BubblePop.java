@@ -128,19 +128,19 @@ public abstract class BubblePop extends SingleQuadParticle {
 
 				for (Entity entityIn : list) {
 
-					float xDiff = (float) (this.x - entityIn.getX());
-					float zDiff = (float) (this.z - entityIn.getZ());
-					float absDiff = (float) Mth.absMax(xDiff, zDiff);
+					double xDiff = this.x - entityIn.getX();
+					double zDiff = this.z - entityIn.getZ();
+					double absDiff = Mth.absMax(xDiff, zDiff);
 
-					if (absDiff >= 0.0099F) {
-						absDiff = (float) Math.sqrt(absDiff);
+					if (absDiff >= 0.0099D) {
+						absDiff = Math.sqrt(absDiff);
 						xDiff /= absDiff;
 						zDiff /= absDiff;
 
-						float invertedDir = 1.0F / absDiff;
+						double invertedDir = 1.0D / absDiff;
 
-						if (invertedDir > 1.0F)
-							invertedDir = 1.0F;
+						if (invertedDir > 1.0D)
+							invertedDir = 1.0D;
 
 						this.xd += xDiff * invertedDir / 20D;
 						this.zd += zDiff * invertedDir / 20D;

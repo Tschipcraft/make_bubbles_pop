@@ -106,7 +106,7 @@ public final class BubbleUtil {
 	 * Whether a bubble popping at these coordinates may start a sound this tick.
 	 */
 	private static boolean claimPopSound(Level level, double x, double y, double z) {
-		long tick = level.getGameTime();
+		long tick = level.getLevelData().getGameTime();
 		if (tick == lastPopSoundTick) {
 			return false;
 		}
