@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.tschipcraft.make_bubbles_pop.mixin",
+  "compatibilityLevel": "${java}",
+  "client": [
+    "client.BarrelBlockEntityMixin",
+    "client.BarrelBubble",
+    "client.BubbleColumnPop",
+    "client.BubblePop",
+    "client.BubblePopParticleAccessor",
+    "client.ChestBubble",
+    "client.CurrentDownPop",
+    "client.ExplosionEmitterBubble",
+    "client.GuardianBeamBubble",
+    "client.PopBubblePop",
+    "client.SingleQuadParticleAccessor",
+    "client.SulfurBubblePop"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

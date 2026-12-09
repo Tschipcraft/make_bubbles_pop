@@ -1,32 +1,23 @@
-- **Support for Minecraft 1.21** ⚔️ (closes [#13](https://github.com/Tschipcraft/make_bubbles_pop/issues/13), [#14](https://github.com/Tschipcraft/make_bubbles_pop/issues/14), [#15](https://github.com/Tschipcraft/make_bubbles_pop/issues/15))
-- **Added config file and settings menu when installed alongside [MidnightLib](https://modrinth.com/mod/midnightlib)** (closes [#4](https://github.com/Tschipcraft/make_bubbles_pop/issues/4))
-  <details>
-  <summary>🔎 In game screenshot</summary>
-  <img src="demo/settings.png" alt="Ingame screenshot of the settings menu">
-  </details>
-- **Added entity interaction physics to bubbles** (configurable)
-  <details>
-  <summary>🔎 In game demo</summary>
-  <video src="demo/bubble_entity_interactions.mp4" autoplay loop muted>Your browser does not support the video tag or the video doesn't exist anymore.</video>
-  </details>
-- **Added biome dependent tint to all bubble types** (configurable)
-  <details>
-  <summary>🔎 In game screenshot</summary>
-  <img src="demo/bubble_tints.png" alt="Ingame screenshot of the bubble tints">
-  </details>
-- **Fixed barrels opened by other players on servers not emitting bubbles** (closes [#11](https://github.com/Tschipcraft/make_bubbles_pop/issues/11)) (Thanks @AViewFromTheTop)
-- Adjusted current down bubbles to pop on top of magma blocks rather than inside them (closes [#9](https://github.com/Tschipcraft/make_bubbles_pop/issues/9))
-  <details>
-  <summary>🔎 In game demo</summary>
-  <video src="demo/overhauled_magma_block_bubbles-v0.3.0.mp4" autoplay loop muted>Your browser does not support the video tag or the video doesn't exist anymore.</video>
-  </details>
-- Added varied pitch and volume to bubble pop and bubble swirl sounds (closes [#8](https://github.com/Tschipcraft/make_bubbles_pop/issues/8)) (Thanks @AViewFromTheTop)
-- Barrel bubbling is now reliable on the client and will no longer bubble when a chunk with an already opened Barrel is loaded (Thanks @AViewFromTheTop)
-- Fixed checking incorrect side of barrels for bubble particles
-- Changed the default behavior to not maintain bubble particle velocity when popping (configurable) (Thanks @AViewFromTheTop)
-- Tweaked explosion bubbles and used better variable names
-- Restructured bubble particle logic and used better variable types
-- Adjusted barrel bubble spawn locations
-- Moved bubble pop logic to a separate utility class to reduce code duplication
-- Simplified water checks to use the already provided helper function in world or level
-- Fixed literal new line in fabric.mod.json after building (closes [#12](https://github.com/Tschipcraft/make_bubbles_pop/issues/12))
+- **Added native NeoForge support** 🦊 (closes [#19](https://github.com/Tschipcraft/make_bubbles_pop/issues/19))
+  - Switched to Stonecutter in favor of a combined codebase and native NeoForge support
+  - Switched from using MidnightLib to a custom Gson config on Fabric and native config on NeoForge and Forge.
+    If installed, [Yet Another Config Library](https://modrinth.com/project/1eAoo2KR) or [Cloth Config](https://modrinth.com/project/9s6osm5g) in older versions will be used as the in-game config screen provider. Existing settings will be migrated. (Fabric: `config/make_bubbles_pop.json`, (Neo)Forge: `config/make_bubbles_pop-client.toml`)
+- **Added support for Minecraft 26.4** ❄️
+  - Disabled vanilla's own bubble column pop particles ([MC-132067](https://mojira.dev/MC-132067))
+- Added white bubble pop particles for sulfur bubbles spawned by geysers in Minecraft 26.2+ ([#24](https://github.com/Tschipcraft/make_bubbles_pop/issues/24))
+  These are the first custom textures in this mod. Resource packs may retexture them in `assets/make_bubbles_pop/textures/particle/`.
+- Changed bubble pop particles to inherit their size from the bubble that spawned them (Thanks @Chailotl)
+- Fixed bubble pop sounds saturating the sound engine cap, preventing other sounds from playing (closes [#18](https://github.com/Tschipcraft/make_bubbles_pop/issues/18))
+- Reduced lag from Guardian attacks by thinning their beam bubble particle amount (Thanks @Fyoncle)
+- Lowered mixin `defaultRequire` to 0, so an injection that can't find its target no longer crashes the game
+- Added South Korean and Ukrainian language support (Thanks @Merhaf and @Mykytius, closes [#21](https://github.com/Tschipcraft/make_bubbles_pop/issues/21), [#17](https://github.com/Tschipcraft/make_bubbles_pop/pull/17))
+
+## Supported targets
+
+| Loader   | Minecraft      |
+|----------|----------------|
+| Fabric   | 1.18 - 26.4    |
+| NeoForge | 1.21 - 26.4    |
+| Forge    | 1.18 - 1.20.4  |
+
+Forge builds for Minecraft 1.20.6 - 1.21.5 are discontinued.

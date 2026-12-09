@@ -1,54 +1,52 @@
-# Automatically build the project and run any configured tests for every push
-# and submitted pull request. This can help catch issues that only occur on
-# certain platforms or Java versions, and provides a first line of defence
-# against bad commits.
-
 name: build
 on: [pull_request, push]
 
 jobs:
   build:
     name: Build
-    strategy:
-      matrix:
-        # Use these Java versions
-        java: [
-          17,    # Current Java LTS & minimum supported by Minecraft
-        ]
-        # and run on both Linux and Windows
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           show-progress: false
       - name: Validate gradle wrapper
-        uses: gradle/wrapper-validation-action@v2
-      - name: Setup jdk ${{ matrix.java }}
-        uses: actions/setup-java@v4
+        uses: gradle/actions/wrapper-validation@v5
+      - name: Setup JDKs
+        uses: actions/setup-java@v5
         with:
-          java-version: ${{ matrix.java }}
+          # 17 for 1.18-1.20.4, 21 for 1.20.5-1.21.x, 25 for 26+.
+          java-version: |
+            17
+            21
+            25
           distribution: temurin
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
+        uses: gradle/actions/setup-gradle@v5
         with:
-          cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev' }}
-          add-job-summary: 'always' # maybe change to error only?
+          cache-read-only: ${{ github.ref != 'refs/heads/master' && github.ref != 'refs/heads/dev' }}
+          add-job-summary: 'always'
       - name: Make gradle wrapper executable
-        if: ${{ runner.os != 'Windows' }}
         run: chmod +x ./gradlew
-      - name: Build
-        run: ./gradlew build
-      - name: Capture fabric build artifact
-        if: ${{ runner.os == 'Linux' && matrix.java == '17' }} # Only upload artifacts built from latest java on one OS
-        uses: actions/upload-artifact@v4
+      - name: Build all Stonecutter targets and collect jars
+        run: ./gradlew buildAndCollect
+      - name: Capture build artifacts
+        uses: actions/upload-artifact@v7
         with:
-          name: "Make Bubbles Pop Fabric 1.19.4-1.21 (Unzip Me)"
-          path: fabric/build/libs/make_bubbles_pop-*.jar
-      - name: Capture forge build artifact
-        if: ${{ runner.os == 'Linux' && matrix.java == '17' }} # Only upload artifacts built from latest java on one OS
-        uses: actions/upload-artifact@v4
-        with:
-          name: "Make Bubbles Pop Forge 1.19.4-1.20.4 (Unzip Me)"
-          path: forge/build/libs/make_bubbles_pop-*.jar
+          name: "Make Bubbles Pop (Unzip Me)"
+          path: build/libs/**/*.jar
+      - name: Set job summary
+        id: summary
+        shell: bash
+        run: |
+          cat << EOF >> $GITHUB_STEP_SUMMARY
+          <picture>
+            <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Mqxx/GitHub-Markdown/main/blockquotes/badge/light-theme/success.svg">
+            <img alt="✅ Success" src="https://raw.githubusercontent.com/Mqxx/GitHub-Markdown/main/blockquotes/badge/dark-theme/success.svg">
+          </picture><br>
+
+          **${{ github.event.repository.name }}** built successfully for all Stonecutter targets! [See changes since last release](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/CHANGES.md).
+
+          [Download artifacts via nightly.link](https://nightly.link/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+          EOF
