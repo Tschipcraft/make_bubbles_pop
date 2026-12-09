@@ -9,12 +9,16 @@ import net.minecraft.network.chat.CommonComponents;
 import net.tschipcraft.make_bubbles_pop.config.ConfigScreens;
 import net.tschipcraft.make_bubbles_pop.impl.Texts;
 
-// 1.21.11 moved Util into net.minecraft.util; 26 renamed Minecraft#setScreen to #setScreenAndShow.
+// 1.21.11 moved Util into net.minecraft.util; 26 renamed Minecraft#setScreen to #setScreenAndShow;
+// 26.3 removed Util.OS#openUri in favour of Blaze3D#openUri.
 //? <1.21.11 {
 /*import net.minecraft.Util;
 *///?} >=1.21.11 {
 import net.minecraft.util.Util;
 //?}
+//? >=26.3 {
+/*import com.mojang.blaze3d.Blaze3D;
+*///?}
 
 import java.net.URI;
 
@@ -29,7 +33,11 @@ public class ModMenuIntegration implements ModMenuApi {
 			return parent -> new ConfirmScreen(
 					result -> {
 						if (result) {
+							//? <26.3 {
 							Util.getPlatform().openUri(URI.create(ConfigScreens.LIBRARY_URL));
+							//?} >=26.3 {
+							/*Blaze3D.openUri(URI.create(ConfigScreens.LIBRARY_URL));
+							*///?}
 						}
 						//? <26 {
 						/*Minecraft.getInstance().setScreen(parent);

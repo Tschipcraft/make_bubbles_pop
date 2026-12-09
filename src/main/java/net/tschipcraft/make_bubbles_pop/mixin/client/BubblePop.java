@@ -52,14 +52,8 @@ public abstract class BubblePop extends SingleQuadParticle {
 	@Unique
 	private byte routeDir = 0;
 
-	// 1.21.9 added the sprite parameter to the particle constructor.
-	//? <1.21.9 {
-	/*@Inject(method = "<init>", at = @At(value = "TAIL"))
-	void makeBubblesPop$init(ClientLevel level, double x, double y, double z, double xa, double ya, double za, CallbackInfo ci) {
-	*///?} >=1.21.9 {
 	@Inject(method = "<init>", at = @At(value = "TAIL"))
-	void makeBubblesPop$init(ClientLevel level, double x, double y, double z, double xa, double ya, double za, TextureAtlasSprite sprite, CallbackInfo ci) {
-	//?}
+	void makeBubblesPop$init(CallbackInfo ci) {
 		// Longer lifetime to enable bubbles to fully rise to the top (Could cause performance issues - you called it previous me)
 		this.lifetime = (int) (MakeBubblesPopConfig.BUBBLE_LIFETIME_MULTIPLIER / (this.random.nextDouble() * 0.7D + 0.1D));
 		this.accelerationAngle = this.random.nextFloat() * 360F;

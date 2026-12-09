@@ -4,7 +4,7 @@ mod.id = "make_bubbles_pop"
 mod.name = "Make Bubbles Pop"
 mod.group = "net.tschipcraft"
 mod.version = "0.4.0"
-mod.channel_tag = "-beta.3"
+mod.channel_tag = ""
 mod.description = "This client-side mod makes bubble particles pop and completely overhauls their behavior to make them rise realistically to the water surface. It also adds bubble particles to opening chests, opening barrels and explosions underwater."
 mod.authors = ["Tschipcraft"]
 mod.contributors = ["AViewFromTheTop", "Merhaf", "Mykytius"]
@@ -121,19 +121,27 @@ publish.additionalVersions = ["26.1", "26.1.1"]
 [fabric."26.2"]
 deps.minecraft = "26.2"
 deps.minecraft_range_lower = "26.2"
+deps.minecraft_range_upper = "26.2"
 deps.fabric_loader_range = ">=0.17.3"
 deps.fabric-api = "0.156.0+26.2"
 deps.modmenu = "20.0.1"
 deps.yacl = "3.9.6+26.2-fabric"
-publish.additionalVersions = ["26.3"]
+
+[fabric."26.3"]
+deps.minecraft = "26.3"
+deps.minecraft_range_lower = "26.3"
+deps.fabric_loader_range = ">=0.17.3"
+deps.fabric-api = "0.165.0+26.3"
+deps.modmenu = "21.0.0"
+deps.yacl = "3.9.7+26.3-fabric"
+publish.additionalVersions = ["26.4"]
 
 # ---------------------------------------------------------------------------
 # NeoForge - native ModConfigSpec storage, YACL screen
 # ---------------------------------------------------------------------------
 [neoforge]
 
-# 1.21 predates NeoForge's built-in ConfigurationScreen, which the entrypoint falls back to
-# when YACL is absent and which first shipped in 21.0.110-beta (2024-07-19).
+# 1.21 predates NeoForge's built-in ConfigurationScreen, first shipped in 21.0.110-beta
 [neoforge."1.21.1"]
 deps.minecraft = "1.21.1"
 deps.minecraft_range_lower = "1.21"
@@ -187,7 +195,7 @@ deps.minecraft = "26.2"
 deps.minecraft_range_lower = "26.2"
 deps.neoforge = "26.2.0.59"
 deps.yacl = "3.9.6+26.2-neoforge"
-publish.additionalVersions = ["26.3"]
+publish.additionalVersions = ["26.3", "26.4"]
 
 # ---------------------------------------------------------------------------
 # Forge - native ForgeConfigSpec storage, Cloth Config screen

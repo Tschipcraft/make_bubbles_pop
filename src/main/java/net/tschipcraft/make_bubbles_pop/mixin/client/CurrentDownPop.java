@@ -30,13 +30,8 @@ public abstract class CurrentDownPop extends SingleQuadParticle {
 //?}
 
 	// Tint bubble based on water color
-	//? <1.21.9 {
-	/*@Inject(method = "<init>", at = @At(value = "TAIL"))
-	void makeBubblesPop$init(ClientLevel level, double x, double y, double z, CallbackInfo ci) {
-	*///?} >=1.21.9 {
 	@Inject(method = "<init>", at = @At(value = "TAIL"))
-	void makeBubblesPop$init(ClientLevel level, double x, double y, double z, TextureAtlasSprite sprite, CallbackInfo ci) {
-	//?}
+	void makeBubblesPop$init(CallbackInfo ci) {
 		BubbleUtil.tintBubble(this.level, this.x, this.y, this.z, this);
 	}
 

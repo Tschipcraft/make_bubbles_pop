@@ -32,7 +32,7 @@ public abstract class PopBubblePop extends SingleQuadParticle {
 
 	// Tint bubble pop particle based on water color
 	@Inject(method = "<init>", at = @At(value = "TAIL"))
-	void makeBubblesPop$init(ClientLevel level, double x, double y, double z, double xa, double ya, double za, SpriteSet sprites, CallbackInfo ci) {
+	void makeBubblesPop$init(CallbackInfo ci) {
 		BubbleUtil.tintBubble(this.level, this.x, this.y, this.z, this);
 	}
 

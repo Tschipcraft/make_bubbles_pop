@@ -23,15 +23,16 @@ stonecutter {
 		fun match(version: String, vararg loaders: String) =
 			loaders.forEach { version("$version-$it", version).buildscript = "build.$it.gradle.kts" }
 
-		// A target exists only where the produced jar has to differ. Fabric jars are remapped to
-		// intermediary, which is stable across Minecraft versions, so renames and package moves
-		// cost nothing at runtime and one build can cover a wide range (see the `minecraft-range`
-		// entries in stonecutter.properties.toml). NeoForge and Forge run against Mojang names
-		// directly, so every rename needs its own build.
+		// Add targets only when jars must differ: pre-26.1 Fabric uses stable intermediary names
+		// (see `deps.minecraft_range_lower` / `_upper`); 26.1+ uses Mojang names, so API changes
+		// require separate builds.
 		//
 		// Forge is limited to <=1.20.1 because that is the ceiling of ModDevGradle's
 		// `legacyforge` plugin, and ForgeGradle 6 (the only toolchain covering newer
 		// MinecraftForge) refuses to run on Gradle 9, which Stonecutter requires.
+		// 26.3 needs a separate Fabric build only for ModMenuIntegration (Util.OS#openUri became
+		// Blaze3D#openUri)
+		match("26.3", "fabric")
 		match("26.2", "fabric", "neoforge")
 		match("26.1.2", "fabric", "neoforge")
 		match("1.21.11", "fabric", "neoforge")
